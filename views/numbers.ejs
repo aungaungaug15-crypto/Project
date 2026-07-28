@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <h1>📱 TempSMS Express</h1>
+    <div>
+      <a href="/dashboard" class="btn-secondary">Back</a>
+      <a href="/auth/logout" class="btn-logout">Logout</a>
+    </div>
+  </header>
+  <div class="container">
+    <h2>Available Numbers for <%= country %></h2>
+    <div class="grid">
+      <% numbers.forEach(item => { %>
+        <div class="card card-clickable" onclick="location.href='/inbox/<%= item._id %>'">
+          <h3>📞 <%= item.phoneNumber %></h3>
+          <p style="color: var(--text-muted); margin-top: 5px;">Code: <%= item.countryCode %></p>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+</body>
+</html>

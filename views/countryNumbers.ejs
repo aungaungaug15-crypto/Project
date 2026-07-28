@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <h1>📱 TempSMS Express</h1>
+    <div>
+      <a href="/dashboard" class="btn-secondary">Back to Dashboard</a>
+      <a href="/auth/logout" class="btn-logout">Logout</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <h2>Available Numbers for <%= country %></h2>
+    <div class="grid" style="margin-top: 1.5rem;">
+      <% if (!numbers || numbers.length === 0) { %>
+        <p style="color: var(--text-muted);">No phone numbers available for this country.</p>
+      <% } else { %>
+        <% numbers.forEach(num => { %>
+          <div class="card card-clickable" onclick="location.href='/messages/<%= num._id %>'">
+            <h3>📞 <%= num.number %></h3>
+            <p style="color: #10b981; margin-top: 5px;">Status: Active</p>
+            <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 5px;">Click to view received SMS</p>
+          </div>
+        <% }) %>
+      <% } %>
+    </div>
+  </div>
+</body>
+</html>

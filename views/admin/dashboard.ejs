@@ -1,0 +1,47 @@
+<%- include('../partials/header') %>
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2>Admin Dashboard</h2>
+  <span class="badge bg-secondary">Logged in as: <%= adminEmail %></span>
+</div>
+
+<div class="row g-4 mb-4">
+  <div class="col-md-3">
+    <div class="card shadow-sm border-0 bg-primary text-white p-3">
+      <h5>Total Users</h5>
+      <h3><%= totalUsers %></h3>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card shadow-sm border-0 bg-success text-white p-3">
+      <h5>Active Users</h5>
+      <h3><%= activeUsers %></h3>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card shadow-sm border-0 bg-warning text-dark p-3">
+      <h5>Suspended Users</h5>
+      <h3><%= suspendedUsers %></h3>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card shadow-sm border-0 bg-info text-white p-3">
+      <h5>Verified Emails</h5>
+      <h3><%= verifiedUsers %></h3>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-12">
+    <div class="card shadow-sm border-0 p-4">
+      <h4>Quick Administration Links</h4>
+      <hr>
+      <div class="d-flex gap-2">
+        <a href="/admin/users" class="btn btn-outline-primary">Manage Users</a>
+        <a href="/admin/logs" class="btn btn-outline-secondary">View Login Audit Logs</a>
+        <a href="/admin/settings" class="btn btn-outline-dark">System Settings</a>
+      </div>
+    </div>
+  </div>
+</div>
+<%- include('../partials/footer') %>

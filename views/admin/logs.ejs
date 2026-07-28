@@ -1,0 +1,37 @@
+<%- include('../partials/header') %>
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2>Login Audit Logs</h2>
+  <a href="/admin" class="btn btn-outline-secondary btn-sm">Back to Dashboard</a>
+</div>
+
+<div class="card shadow-sm border-0 p-4">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle">
+      <thead class="table-dark">
+        <tr>
+          <th>User Email</th>
+          <th>IP Address</th>
+          <th>User Agent</th>
+          <th>Timestamp</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (logs.length === 0) { %>
+          <tr>
+            <td colspan="4" class="text-center text-muted py-4">No login logs recorded yet.</td>
+          </tr>
+        <% } else { %>
+          <% logs.forEach(log => { %>
+            <tr>
+              <td><%= log.userId ? log.userId.email : 'Unknown/Deleted User' %></td>
+              <td><code><%= log.ipAddress %></code></td>
+              <td><small class="text-muted"><%= log.userAgent %></small></td>
+              <td><%= new Date(log.createdAt).toLocaleString() %></td>
+            </tr>
+          <% }) %>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</div>
+<%- include('../partials/footer') %>

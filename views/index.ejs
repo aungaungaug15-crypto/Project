@@ -1,0 +1,18 @@
+<%- include('partials/header') %>
+<div class="p-5 mb-4 bg-white rounded-3 shadow-sm border text-center">
+  <div class="container-fluid py-5">
+    <h1 class="display-5 fw-bold text-primary">Secure Authentication System</h1>
+    <p class="col-md-8 fs-4 mx-auto text-muted">A production-ready full-stack Node.js, Express, and MongoDB web application featuring secure sessions, password hashing, rate limiting, and role-based administration.</p>
+    <% if (!userId) { %>
+      <div class="mt-4">
+        <a href="/signup" class="btn btn-primary btn-lg me-2">Get Started</a>
+        <a href="/login" class="btn btn-outline-secondary btn-lg">Login</a>
+      </div>
+    <% } else { %>
+      <div class="mt-4">
+        <a href="/dashboard" class="btn btn-success btn-lg">Go to Dashboard</a>
+      </div>
+    <% } %>
+  </div>
+</div>
+<%- include('partials/footer') %>

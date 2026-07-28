@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <h1>📱 TempSMS Express</h1>
+    <div>
+      <a href="/country/<%= numberObj.country %>" class="btn-secondary">Back</a>
+      <a href="/auth/logout" class="btn-logout">Logout</a>
+    </div>
+  </header>
+  <div class="container">
+    <h2>Inbox for <%= numberObj.phoneNumber %></h2>
+    <p style="margin-bottom: 20px; color: var(--text-muted);">Refresh page to view new messages.</p>
+    <div class="inbox-list">
+      <% if (numberObj.messages.length === 0) { %>
+        <div class="card"><p style="color: var(--text-muted);">No messages received yet.</p></div>
+      <% } %>
+      <% numberObj.messages.slice().reverse().forEach(msg => { %>
+        <div class="card msg-card">
+          <div class="msg-header">
+            <strong>From: <%= msg.sender %></strong>
+            <span class="msg-time"><%= new Date(msg.receivedAt).toLocaleTimeString() %></span>
+          </div>
+          <p class="msg-text"><%= msg.text %></p>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+</body>
+</html>
