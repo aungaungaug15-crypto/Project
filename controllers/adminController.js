@@ -2,13 +2,8 @@ const PhoneNumber = require('../models/PhoneNumber');
 const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
 
-// User Model ကို ယူယူခြင်း
-const userSchema = new mongoose.Schema({
-  email: { type: String, required: true, unique: true },
-  password: { type: String, required: true },
-  role: { type: String, default: 'user' }
-});
-const User = mongoose.models.User || mongoose.model('User', userSchema);
+// Use shared User model
+const User = require('../models/User');
 
 exports.getAdminDashboard = async (req, res) => {
   try {
