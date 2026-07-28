@@ -139,6 +139,44 @@ exports.verifyEmail = async (req, res) => {
   }
 };
 
+// OTP Verification (phone/email OTP)
+exports.verifyOtp = async (req, res) => {
+  try {
+    const { email, otp } = req.body;
+    const renderParams = {
+      title: 'Verify OTP',
+      email: email || '',
+      error: null
+    };
+
+    if (!email || !otp) {
+      renderParams.error = 'Email and OTP are required.';
+      return res.render('auth/verify-otp', renderParams);
+    }
+
+    const user = await User.findOne({ email: email.trim().toLowerCase(), otpCode: otp });
+    if (!user) {
+      renderParams.error = 'Invalid OTP or email.';
+      return res.render('auth/verify-otp', renderParams);
+    }
+
+    if (user.otpExpires && user.otpExpires < Date.now()) {
+      renderParams.error = 'OTP has expired. Please request a new one.';
+      return res.render('auth/verify-otp', renderParams);
+    }
+
+    user.isVerified = true;
+    user.otpCode = undefined;
+    user.otpExpires = undefined;
+    await user.save();
+
+    return res.redirect('/auth/login?msg=OTP verified! You can now log in.');
+  } catch (err) {
+    console.error('verifyOtp error:', err);
+    res.render('auth/verify-otp', { title: 'Verify OTP', email: req.body.email || '', error: 'Verification error.' });
+  }
+};
+
 // User Login (isVerified စစ်ဆေးခြင်း)
 exports.postLogin = async (req, res) => {
   try {

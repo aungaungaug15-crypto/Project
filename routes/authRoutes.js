@@ -10,7 +10,7 @@ router.post('/register', authController.postRegister);
 
 // OTP Verification
 router.get('/verify-otp', (req, res) => {
-  res.render('verify-otp', {
+  res.render('auth/verify-otp', {
     title: 'Verify OTP',
     email: req.query.email || '',
     error: null
@@ -18,6 +18,9 @@ router.get('/verify-otp', (req, res) => {
 });
 
 router.post('/verify-otp', authController.verifyOtp);
+
+// Email verification link
+router.get('/verify-email', authController.verifyEmail);
 
 router.get('/logout', authController.logout);
 router.post('/update-profile', authController.updateProfile);

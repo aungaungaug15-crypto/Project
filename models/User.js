@@ -3,7 +3,7 @@ const mongoose = require('mongoose');
 const userSchema = new mongoose.Schema({
     name: {
         type: String,
-        required: true,
+        required: false,
         trim: true
     },
     email: {
@@ -25,6 +25,14 @@ const userSchema = new mongoose.Schema({
     isVerified: {
         type: Boolean,
         default: false
+    },
+
+    // Email verification token
+    verificationToken: {
+        type: String
+    },
+    verificationTokenExpires: {
+        type: Date
     },
 
     // OTP Verification
